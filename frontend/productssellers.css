@@ -1,0 +1,190 @@
+
+body {
+    transform: scale(0.6);         
+    transform-origin: top left;   
+    width: 100%;
+    height: 100%;
+    
+    
+}
+.container {
+  display:table-footer-group;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  background: rgb(255, 255, 255);
+  padding: 15px 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  font-size: 10px;
+}
+
+form {
+  display:flexbox;
+  
+}
+input[type="text"],
+input[type="number"] {
+  background-color: #e0e0e0; 
+  border: 1px solid #ccc;     
+  border-radius: 3px;         
+  padding: 5px 8px;          
+  box-sizing:border-box;  
+  font-size: 13px;
+  outline: none;     
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  border-color: #999;
+  background-color: #d0d0d0;
+}
+a, a:active{
+  color: black;
+}
+
+.topbar{
+  width: 1175px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 10px;
+  color: rgb(140, 136, 136);
+  font-family: Arial, Helvetica, sans-serif;
+ 
+}
+.topbar-left{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar-left button{
+  height: 28px;
+  padding: 0 12px;
+  border: none;
+background-color:#f0a500;
+color:#333;
+font-weight: bold;
+border-radius: 4px;
+cursor: pointer;
+transition:background-color 0.3s ease ;
+}
+
+.topbar-left button:hover{
+  background-color: #cf8500;
+}
+.topbar-center{
+  flex:1;
+  justify-content: center;
+  display: flex;
+  gap:25px;
+  align-items: center;
+}
+.topbar-center a {
+  position: relative;
+  color: rgb(9, 9, 9);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  padding-bottom: 4px;
+}
+.topbar-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #f0a500;
+  transition: width 0.3s ease;
+}
+.topbar-center a:hover {
+  color: #f0a500;
+}
+.topbar-center a:hover::after {
+  width: 100%;
+}
+
+.topbar-center a + a {
+  border-left: 1px solid rgba(33, 4, 4, 0.4);
+  padding-left: 20px;
+}
+.topbar-right a {
+  color: rgb(14, 13, 13);
+  font-size: 22px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.topbar-right a:hover {
+  color: #f0a500;
+}
+
+  .topbar-left button i {
+  margin-right: 5px; 
+}
+
+
+table{
+  height: auto;
+  width: 100%;
+  margin-top: 1px;
+}
+.table-title{
+  background-color: dimgrey;
+  padding: 10px;
+  text-align: center;
+}
+ td {
+  font-size: medium;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  color: rgb(25, 24, 24);
+}
+th{
+  background-color: #9e9d9d;
+  color: #0e0e0e;
+  font-size: medium;
+}
+button {
+  margin: 0 3px; 
+  padding: 5px 6px;
+  font-size: 12px;
+}
+  i{
+    color: black;
+  }
+.price-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-wrapper input[type="number"],
+.price-wrapper select {
+  background-color: #e0e0e0;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+.price-wrapper select {
+  cursor: pointer;
+  min-width: 60px;
+  min-width: 40px;       
+  font-size: 11px;       
+  padding: 3px 5px; 
+}
+
+.price-wrapper input[type="number"]:focus,
+.price-wrapper select:focus {
+  border-color: #999;
+  background-color: #d0d0d0;
+}
+.selected {
+  background-color: #f9d342;
+}
