@@ -16,13 +16,12 @@ function saticiKaydet()
   const tbody = document.querySelector('#sellersTable tbody');
   const tr = document.createElement('tr');
 
-  tr.innerHTML = `
-    <td>${name}</td>
-    <td>${surname}</td>
-    <td>${phone}</td>
-    <td>${address}</td>
-    <td>${neighborhood}</td>
-  `;
+  // textContent: kullanıcı girdisi HTML olarak yorumlanmasın
+  [name, surname, phone, address, neighborhood].forEach(deger => {
+    const td = document.createElement('td');
+    td.textContent = deger;
+    tr.appendChild(td);
+  });
 
   tbody.appendChild(tr); 
 
@@ -77,7 +76,7 @@ const form = document.getElementById('sellerForm');
   form.reset();
   selectedRow = null;
 };
-document.querySelector('#sellersTable tbody').addEventListener('click', satirsec);
+
 
 
 const deleteBtn = document.getElementById('deleteBtn');
@@ -104,4 +103,3 @@ cancelBtn.addEventListener('click', function() {
   
   }
 });
-
