@@ -25,7 +25,8 @@ form {
   
 }
 input[type="text"],
-input[type="number"] {
+input[type="number"],
+input[type="tel"] {
   background-color: #e0e0e0; 
   border: 1px solid #ccc;     
   border-radius: 3px;         
@@ -36,7 +37,8 @@ input[type="number"] {
 }
 
 input[type="text"]:focus,
-input[type="number"]:focus {
+input[type="number"]:focus,
+input[type="tel"]:focus {
   border-color: #999;
   background-color: #d0d0d0;
 }

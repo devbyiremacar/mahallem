@@ -8,7 +8,7 @@ I built it during my 4-week software internship at **BİLTAŞ Group** (August 20
 
 **Live frontend demo:** https://devbyiremacar.github.io/mahallem/frontend/ (static pages only, the API is not running)
 
-![Home page](docs/index.png)
+![Home page](docs/index.jpg)
 
 ## What is in this repository (and what isn't)
 
