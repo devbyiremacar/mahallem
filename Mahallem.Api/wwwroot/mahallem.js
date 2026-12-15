@@ -162,17 +162,19 @@ function saticikaydet(event) {
     const name = document.getElementById('Name').value.trim();
     const surname = document.getElementById('Surname').value.trim();
     const phone = document.getElementById('Phone').value.trim();
-    const neighborhood = document.getElementById('neighborhood').value.trim();
-    const city = parseInt(document.getElementById('citySelect').value.trim());
-    const district = parseInt(document.getElementById('districtSelect').value.trim());
+    const neighborhoodID = parseInt(document.getElementById('neighborhood').value.trim());
+    const cityID = parseInt(document.getElementById('citySelect').value.trim());
+    const districtID = parseInt(document.getElementById('districtSelect').value.trim());
+    const address = document.getElementById('Address').value.trim();
 
 
-    if (!name || !surname || !phone || !neighborhood || !city || !district) {
+    if (!name || !surname || !phone || !neighborhoodID || !cityID || !districtID) {
         alert('Lütfen tüm alanları doldurun!');
         return;
     }
 
-    const seller = { name, surname, phone, neighborhood, city, district };
+    // Alan adları API'deki Seller modeliyle aynı olmalı (cityID, districtID, neighborhoodID)
+    const seller = { name, surname, phone, address, neighborhoodID, cityID, districtID };
 
 fetch("https://localhost:44305/api/sellers", {
     method: "POST",
@@ -185,7 +187,6 @@ fetch("https://localhost:44305/api/sellers", {
     })
     .then(data => {
         alert("Satici kaydedildi!");
-        loadsellers(); // düzeltildi
         document.getElementById('sellerForm').reset();
         document.getElementById("popupForm").style.display = "none";
     })
@@ -222,7 +223,6 @@ function UrunKaydet(event) {
         })
         .then(data => {
             alert("Ürün kaydedildi!");
-            loadProducts();
             document.getElementById('productForm').reset();
             document.getElementById("popupForm2").style.display = "none";
         })

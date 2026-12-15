@@ -14,9 +14,9 @@ INSERT INTO Sellers (Name, Surname, Phone, Address, CityID, DistrictID, Neighbor
     (N'Fatma', N'Çelik', N'05550000004', N'Merkez Cad. No:9', 2, 20, 4, 1);  -- soft-deleted
 
 INSERT INTO Products (SellerID, ProductName, Category, Price, ImageUrl, silinmis) VALUES
-    (1, N'Ev yapımı mantı', N'Yemek',    120.00, NULL, 0),
-    (1, N'Elma',            N'Meyve',     15.00, NULL, 0),
-    (2, N'El yapımı kolye', N'Takı',     250.00, NULL, 0),
-    (3, N'Örgü battaniye',  N'Ev Ürünü', 400.00, NULL, 0),
+    (1, N'Ev yapımı mantı', N'Yemek',    120.00, N'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80', 0),
+    (2, N'Baskılı tişört',  N'Kıyafet',  180.00, N'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80', 0),
+    (2, N'El yapımı kolye', N'Takı',     250.00, N'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80', 0),
+    (3, N'Örgü battaniye',  N'Ev Ürünü', 400.00, N'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80', 0),
     (3, N'Eski ürün',       N'Ev Ürünü',  10.00, NULL, 1);  -- soft-deleted
 GO

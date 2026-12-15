@@ -21,6 +21,7 @@ BEGIN
     SET NOCOUNT ON;
 
     SELECT
+        STC.*,                            -- the Web API reads SellerID, CityID, DistrictID, NeighborhoodID, Phone, Address
         STC.SellerID                      AS SATICI_ID,
         STC.Name                          AS SATICI_ADI,
         STC.Surname                       AS SATICI_SOYADI,

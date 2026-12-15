@@ -26,6 +26,7 @@ SELECT
     ST.SellerID          AS SATICI,
     ST.Name              AS SATICI_ADI,
     ST.Surname           AS SATICI_SOYADI,
+    ST.Phone             AS TEL_NO,
     URN.ProductName      AS URUN_ADI,
     URN.Category         AS KATEGORI,
     URN.Price            AS FIYAT,

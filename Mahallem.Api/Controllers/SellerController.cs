@@ -169,14 +169,15 @@ public class SellersController : ControllerBase
 
 
     [HttpGet("getDistricts/{CityID}")]
-    public JsonResult GetDistricts(string CityID)
+    public JsonResult GetDistricts(int CityID)
     {
         var districts = new List<object>();
 
         using (SqlConnection conn = new SqlConnection(_connectionString))
         {
-            string query = "SELECT DistrictID,DistrictName FROM Districts WHERE CityID=" + CityID;
+            string query = "SELECT DistrictID,DistrictName FROM Districts WHERE CityID = @CityID";
             SqlCommand cmd = new SqlCommand(query, conn);
+            cmd.Parameters.AddWithValue("@CityID", CityID);
             conn.Open();
             using (SqlDataReader reader = cmd.ExecuteReader())
             {

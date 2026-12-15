@@ -2,9 +2,9 @@
   Mahallem – database schema (RECONSTRUCTED)
 
   The original database was lost after the internship. This schema was
-  rebuilt from the column names used in the stored procedures and queries
-  in this folder. Table and column names match the originals; data types,
-  lengths and constraints are best guesses.
+  rebuilt from the column names used in the Web API, the stored procedures
+  and the queries in this repository. Table and column names match the
+  originals; data types, lengths and constraints are best guesses.
 */
 IF DB_ID('MAHALLEM') IS NULL CREATE DATABASE MAHALLEM;
 GO
@@ -37,6 +37,8 @@ CREATE TABLE Sellers (
     CityID         INT NULL REFERENCES Cities(CityID),
     DistrictID     INT NULL REFERENCES Districts(DistrictID),
     NeighborhoodID INT NULL REFERENCES Neighborhoods(NeighborhoodID),
+    Neighborhood   NVARCHAR(100) NULL,
+    RegisterDate   DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
     silinmis       BIT NOT NULL DEFAULT 0   -- soft delete flag ("deleted")
 );
 
@@ -47,6 +49,8 @@ CREATE TABLE Products (
     Category    NVARCHAR(50)  NULL,
     Price       DECIMAL(10,2) NOT NULL,
     ImageUrl    NVARCHAR(500) NULL,
+    IsApproved  BIT NOT NULL DEFAULT 0,
+    CreatedAt   DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
     silinmis    BIT NOT NULL DEFAULT 0   -- soft delete flag ("deleted")
 );
 GO

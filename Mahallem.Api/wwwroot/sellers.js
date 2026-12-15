@@ -77,7 +77,6 @@ function saticikaydet(event) {
             alert("Satıcı kaydedildi!");
             loadsellers(); // düzeltildi
             document.getElementById('sellerForm').reset();
-            document.getElementById("popupForm").style.display = "none";
 
         })
         .catch(error => console.error("Hata:", error));

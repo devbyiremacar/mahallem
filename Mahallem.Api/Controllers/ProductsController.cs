@@ -51,14 +51,15 @@ public class ProductsController : ControllerBase
     {
         using (SqlConnection conn = new SqlConnection(_connectionString))
         {
-            string query = @"INSERT INTO Products (SellerID, ProductName, Category, Price, CreatedAt)
-                         VALUES (@SellerID, @ProductName, @Category, @Price, @CreatedAt)";
+            string query = @"INSERT INTO Products (SellerID, ProductName, Category, Price, ImageUrl, CreatedAt)
+                         VALUES (@SellerID, @ProductName, @Category, @Price, @ImageUrl, @CreatedAt)";
 
             SqlCommand cmd = new SqlCommand(query, conn);
             cmd.Parameters.AddWithValue("@SellerID", product.SellerID);
             cmd.Parameters.AddWithValue("@ProductName", product.ProductName);
             cmd.Parameters.AddWithValue("@Category", product.Category);
             cmd.Parameters.AddWithValue("@Price", product.Price);
+            cmd.Parameters.AddWithValue("@ImageUrl", string.IsNullOrWhiteSpace(product.ImageUrl) ? DBNull.Value : product.ImageUrl);
             cmd.Parameters.AddWithValue("@CreatedAt", DateTime.UtcNow);
 
             conn.Open();
@@ -73,13 +74,14 @@ public class ProductsController : ControllerBase
         using (SqlConnection conn = new SqlConnection(_connectionString))
         {
             string query = @"UPDATE Products 
-                             SET ProductName = @ProductName, Category = @Category, Price = @Price 
+                             SET ProductName = @ProductName, Category = @Category, Price = @Price, ImageUrl = @ImageUrl
                              WHERE ProductId = @ProductId";
             SqlCommand cmd = new SqlCommand(query, conn);
             cmd.Parameters.AddWithValue("@ProductId", id);
             cmd.Parameters.AddWithValue("@ProductName", product.ProductName);
             cmd.Parameters.AddWithValue("@Category", product.Category);
             cmd.Parameters.AddWithValue("@Price", product.Price);
+            cmd.Parameters.AddWithValue("@ImageUrl", string.IsNullOrWhiteSpace(product.ImageUrl) ? DBNull.Value : product.ImageUrl);
             conn.Open();
             int rowsAffected = cmd.ExecuteNonQuery();
             if (rowsAffected == 0)
@@ -113,7 +115,7 @@ public class ProductsController : ControllerBase
 
 
     [HttpGet("GetUrun")]
-    public IActionResult GetUrun(int cityId, int districtId, int neighborhoodId)
+    public IActionResult GetUrun(int? cityId, int? districtId, int? neighborhoodId)
     {
         try
         {
@@ -122,9 +124,10 @@ public class ProductsController : ControllerBase
                 SqlCommand cmd = new SqlCommand("URUNLERI_LISTELE", conn);
                 cmd.CommandType = CommandType.StoredProcedure;
 
-                cmd.Parameters.AddWithValue("@CityID", cityId);
-                cmd.Parameters.AddWithValue("@DistrictID", districtId);
-                cmd.Parameters.AddWithValue("@NeighborhoodID", neighborhoodId);
+                // Boş bırakılan filtreler NULL gider, procedure o filtreyi atlar
+                cmd.Parameters.AddWithValue("@CityID", (object?)cityId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@DistrictID", (object?)districtId ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@NeighborhoodID", (object?)neighborhoodId ?? DBNull.Value);
 
                 conn.Open();
                 SqlDataReader reader = cmd.ExecuteReader();
@@ -139,8 +142,8 @@ public class ProductsController : ControllerBase
                         sellerName = reader["SATICI_ADI"],
                         sellersurName = reader["SATICI_SOYADI"],
                         categori = reader["KATEGORI"],
-                        imageUrl= reader["URUN_GORSEL"],
-                        phone= reader["TEL_NO"],
+                        imageUrl = reader["URUN_GORSEL"] is DBNull ? null : reader["URUN_GORSEL"],
+                        phone = reader["TEL_NO"] is DBNull ? null : reader["TEL_NO"],
 
                     });
                 }

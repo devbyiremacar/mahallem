@@ -10,6 +10,7 @@ function loadProducts() {
         })
         .then(data => {
             const tableBody = document.querySelector("#productsTable tbody");
+            if (!tableBody) return;
             tableBody.innerHTML = "";
 
             data.forEach(product => {
@@ -103,7 +104,10 @@ function satirsec(e) {
 
 
 function urunguncelle() {
-    if (!selectedProductRow) return;
+    if (!selectedProductRow) {
+        alert('Lütfen güncellemek için bir satır seçin!');
+        return;
+    }
     const id = selectedProductRow.dataset.id;
     const form = document.getElementById('productForm');
     const product = {
@@ -131,13 +135,6 @@ function urunguncelle() {
             selectedProductRow = null;
         })
         .catch(error => console.error('Hata:', error));
-
-
-    if (!SellerID || !ProductName || !Category || !Price || !Unit) {
-        alert('Lütfen tüm alanları doldurun!');
-        return;
-    }
-   
 }
 
 
