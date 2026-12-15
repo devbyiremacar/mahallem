@@ -102,8 +102,8 @@ database/
 
 Mahallem, insanların kendi mahallelerindeki satıcıları (ev yemekleri, takı, ev ürünleri vb.) bulup ürünlerini görebildiği bir yerel pazar yeri fikri. BİLTAŞ Grup'taki 4 haftalık yazılım stajımda (Ağustos 2025) geliştirdim: SQL Server veritabanı, ASP.NET Core Web API ve HTML/CSS/JavaScript arayüz.
 
-- **Repoda olanlar:** arayüz dosyaları (birkaç hata düzeltmesiyle), saklı yordamlar ve sorgular (orijinalleri `database/original/` klasöründe, iyileştirilmiş sürümleri `database/procedures/` klasöründe)
-- **Yeniden oluşturulan:** veritabanı şeması. Orijinal veritabanı staj sonrası kaybolduğu için yordamlardaki sütun adlarından yeniden yazıldı; veri tipleri tahminidir
+- **Repoda olanlar:** arayüz dosyaları (birkaç hata düzeltmesiyle), stored procedure'lar ve sorgular (orijinalleri `database/original/` klasöründe, iyileştirilmiş sürümleri `database/procedures/` klasöründe)
+- **Yeniden oluşturulan:** veritabanı şeması. Orijinal veritabanı staj sonrası kaybolduğu için stored procedure'lardaki sütun adlarından yeniden yazıldı; veri tipleri tahminidir
 - **Repoda olmayan:** ASP.NET Core Web API kodu. Staj sırasında geliştirdim ama kaynak kodu staj sonrasında saklanmadı. Yeniden yazılması planlanıyor
 
 Öne çıkanlar: il → ilçe → mahalle → satıcı filtreli ürün listeleme, soft delete (`silinmis` alanı), satıcı ve ürün kayıt ekranları.
