@@ -1,31 +1,40 @@
 # Mahallem
 
-**Mahallem** ("my neighbourhood") is a local marketplace idea: people can find sellers in their own neighbourhood, such as home cooks, jewellery makers or people selling household items, see their products and contact them directly.
+**Mahallem** ("my neighbourhood") is a local marketplace: people find sellers in their own neighbourhood, such as home cooks, jewellery makers or people selling household items, browse their products by city, district and neighbourhood, and contact them directly.
 
-I built it during my 4-week software internship at **BİLTAŞ Group** (August 2025). It was my first full-stack project: SQL Server database, ASP.NET Core Web API and an HTML/CSS/JavaScript frontend.
+I built it during my 4-week software internship at **BİLTAŞ Group** (August 2025). It was my first full-stack project.
+
+**Stack:** C# · ASP.NET Core 8 Web API · ADO.NET (`Microsoft.Data.SqlClient`) · SQL Server (stored procedures) · HTML, CSS, JavaScript (`fetch`) · Swagger
 
 > 🇹🇷 Türkçe özet aşağıda.
 
-**Live frontend demo:** https://devbyiremacar.github.io/mahallem/frontend/ (static pages only, the API is not running)
-
-![Home page](docs/index.jpg)
-
-## What is in this repository (and what isn't)
-
-| Part | Status |
+| Home | Discover products by location |
 |---|---|
-| Frontend (HTML, CSS, JavaScript) | ✅ Included, as written during the internship, with a few bug fixes (see commit history) |
-| Stored procedures and queries (T-SQL) | ✅ Included: originals in `database/original/`, improved versions in `database/procedures/` |
-| Database schema | ⚠️ **Reconstructed.** The original database was lost after the internship, so `database/schema.sql` was rebuilt from the column names in the procedures. Names match the original; data types are best guesses |
-| ASP.NET Core Web API backend | ❌ **Not included.** I developed it during the internship (the frontend calls it with `fetch` at `/api/products`), but its source was not kept after the internship. A rebuild is planned |
+| ![Home](docs/home.png) | ![Discover](docs/discover.png) |
 
 ## Features
 
-- **Seller registration** page: add, select, update and remove sellers in a table
-- **Product registration** page: seller, product name, category, price with unit, image URL; products are saved to the API with `POST /api/products` and listed with `GET /api/products`
-- **Location filtering** in SQL: products can be listed by city → district → neighbourhood → seller (`URUNLERI_LISTELE`)
+- **Discover page:** pick city → district → neighbourhood (each list is loaded from the API based on the previous one) and see the products of sellers in that area, with the seller's contact number
+- **Become a seller:** sign-up form with the same cascading location lists
+- **Add product** from the home page
+- **Admin pages** for sellers and products: list, select a row, update, delete
 - **Soft delete:** sellers and products are never physically deleted; a `silinmis` ("deleted") flag hides them
-- **Home page** with search bar, neighbourhood and category filters and seller cards
+- **Stored procedures** for the location-filtered lists (`URUNLERI_LISTELE`, `SATICI_LISTESI`), parameterized commands elsewhere
+
+## API
+
+| Method | Endpoint | What it does |
+|---|---|---|
+| GET | `/api/products` | All products (not deleted) |
+| POST | `/api/products` | Add a product |
+| PUT | `/api/products/{id}` | Update a product |
+| DELETE | `/api/products/{id}` | Soft-delete a product |
+| GET | `/api/products/GetUrun?cityId=&districtId=&neighborhoodId=` | Products in a location (every filter optional), via `URUNLERI_LISTELE` |
+| GET | `/api/sellers` | Sellers with location names, via `SATICI_LISTESI` |
+| POST / PUT / DELETE | `/api/sellers`, `/api/sellers/{id}` | Add, update, soft-delete a seller |
+| GET | `/api/sellers/getCities` · `getDistricts/{cityId}` · `getNeighborhoods/{districtId}` | Location lists for the dropdowns |
+
+Swagger UI is available at `/swagger` in development.
 
 ## Database
 
@@ -37,73 +46,51 @@ Cities 1──* Districts 1──* Neighborhoods
                      Sellers 1──* Products
 ```
 
-- `URUNLERI_LISTELE` – lists products joined with seller and location; every filter is optional
-- `SATICI_LISTESI` – lists sellers with city, district and neighbourhood names
+`database/schema.sql` is **reconstructed**: the original database was not kept after the internship, so the schema was rebuilt from the column names used in the API and the stored procedures. Names match the original; data types are best guesses.
 
-The improved versions in `database/procedures/` keep the same behaviour but:
-- pass filter values to `sp_executesql` as **parameters** instead of concatenating them into the SQL string
-- fix a bug where calling `SATICI_LISTESI` without `@silinmis` returned nothing (`NULL + text` makes the whole SQL string `NULL`)
+- `database/original/` – the stored procedures as written during the internship
+- `database/procedures/` – improved versions: filter values passed to `sp_executesql` as parameters instead of being concatenated into the SQL string; fixes `SATICI_LISTESI` returning nothing when called without `@silinmis` (`NULL + text` makes the whole SQL string `NULL`)
+- `database/seed.sql` – fictional sample data
 
-### Try it
+## Run it locally
 
-On SQL Server (any edition, including Express or the Docker image):
+Requirements: .NET 8 SDK, SQL Server (Express, Developer or the Docker image).
 
-```sql
--- run in order
-database/schema.sql
-database/seed.sql            -- fictional sample data
-database/procedures/URUNLERI_LISTELE.sql
-database/procedures/SATICI_LISTESI.sql
+1. Run `database/schema.sql`, `database/seed.sql` and the two files in `database/procedures/` on SQL Server.
+2. Set the connection string without putting your password in the repo:
+   ```bash
+   cd Mahallem.Api
+   dotnet user-secrets init
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost;Database=MAHALLEM;User Id=sa;Password=<your password>;TrustServerCertificate=True;"
+   ```
+3. Run the project from Visual Studio with the **IIS Express** profile (the frontend calls the API at `https://localhost:44305`) and open `/index.html`.
 
-EXEC URUNLERI_LISTELE @CityID = 1, @DistrictID = 10;
-EXEC SATICI_LISTESI;
-```
+## Fixes made while publishing
 
-These scripts were tested on SQL Server 2022.
+I ran the project against a test database before publishing it and fixed what I found in a separate commit, so the original code and the changes can be compared in the history. The most important ones:
 
-## Screenshots
-
-| Products | Sellers |
-|---|---|
-| ![Products](docs/products.png) | ![Sellers](docs/sellers.png) |
-
-## Project structure
-
-```
-frontend/
-  index.html, mahallem.css           home page
-  sellers.html, sellers.js           seller form + table
-  products.html, products.js         product form + table (talks to the API)
-  productdetails.html                product list
-  productssellers.css                shared styles for the admin pages
-database/
-  schema.sql                         reconstructed schema
-  seed.sql                           fictional sample data
-  procedures/                        improved stored procedures
-  original/                          stored procedures as written during the internship
-  queries/                           ad-hoc queries used while developing
-```
+- `getDistricts` built its SQL by string concatenation, which allowed **SQL injection** (`/getDistricts/1 OR 1=1` returned every district); it now uses a parameter
+- the home page "become a seller" form sent `city`/`district` instead of `cityID`/`districtID`, so sellers were saved without a location
+- searching on the discover page without choosing every filter returned an error; filters are now optional
+- product image URLs were not saved by the API
 
 ## What I learned
 
-- Designing a relational schema with a location hierarchy and joining it in stored procedures
-- Writing dynamic but optional filters in T-SQL, and later why parameterized `sp_executesql` is safer than string concatenation
-- Connecting a plain JavaScript frontend to a Web API with `fetch`
-- Soft delete instead of physical delete
-
-## Next steps
-
-- Rebuild the ASP.NET Core Web API (Products and Sellers controllers on top of these procedures)
-- Load sellers from the API on the sellers page and connect the home page filters to the location data
+- Building a REST API with ASP.NET Core controllers and ADO.NET, and calling stored procedures from C#
+- Designing a relational schema with a location hierarchy, and cascading dropdowns that load data step by step
+- Why parameterized queries matter (I found and fixed an SQL injection in my own code)
+- Keeping secrets out of source control (connection string via user secrets)
 
 ---
 
 ## 🇹🇷 Türkçe özet
 
-Mahallem, insanların kendi mahallelerindeki satıcıları (ev yemekleri, takı, ev ürünleri vb.) bulup ürünlerini görebildiği bir yerel pazar yeri fikri. BİLTAŞ Grup'taki 4 haftalık yazılım stajımda (Ağustos 2025) geliştirdim: SQL Server veritabanı, ASP.NET Core Web API ve HTML/CSS/JavaScript arayüz.
+Mahallem, insanların kendi mahallelerindeki satıcıları (ev yemekleri, takı, ev ürünleri vb.) bulup il → ilçe → mahalle seçerek ürünlerini görebildiği bir yerel pazar yeri. BİLTAŞ Grup'taki 4 haftalık yazılım stajımda (Ağustos 2025) geliştirdim.
 
-- **Repoda olanlar:** arayüz dosyaları (birkaç hata düzeltmesiyle), stored procedure'lar ve sorgular (orijinalleri `database/original/` klasöründe, iyileştirilmiş sürümleri `database/procedures/` klasöründe)
-- **Yeniden oluşturulan:** veritabanı şeması. Orijinal veritabanı staj sonrası kaybolduğu için stored procedure'lardaki sütun adlarından yeniden yazıldı; veri tipleri tahminidir
-- **Repoda olmayan:** ASP.NET Core Web API kodu. Staj sırasında geliştirdim ama kaynak kodu staj sonrasında saklanmadı. Yeniden yazılması planlanıyor
+**Teknolojiler:** C#, ASP.NET Core 8 Web API, ADO.NET, SQL Server (stored procedure'lar), HTML/CSS/JavaScript, Swagger
 
-Öne çıkanlar: il → ilçe → mahalle → satıcı filtreli ürün listeleme, soft delete (`silinmis` alanı), satıcı ve ürün kayıt ekranları.
+- **Ürünleri keşfet:** il, ilçe ve mahalle listeleri bir öncekine göre API'den yüklenir; seçilen bölgedeki satıcıların ürünleri ve iletişim numaraları listelenir
+- **Satıcı ol** ve **ürün ekle** formları, satıcı ve ürün yönetim ekranları (listele, güncelle, sil)
+- **Soft delete:** kayıtlar silinmez, `silinmis` alanıyla gizlenir
+- Veritabanı şeması staj sonrası saklanmadığı için API ve stored procedure'lardaki sütun adlarından **yeniden oluşturuldu**
+- Yayınlamadan önce projeyi test veritabanıyla çalıştırıp bulduğum hataları ayrı bir commit'te düzelttim; en önemlisi `getDistricts` içindeki SQL injection açığı
