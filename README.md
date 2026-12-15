@@ -12,6 +12,12 @@ I built it during my 4-week software internship at **BİLTAŞ Group** (August 20
 |---|---|
 | ![Home](docs/home.png) | ![Discover](docs/discover.png) |
 
+| Become a seller | Seller admin page |
+|---|---|
+| ![Seller sign-up](docs/seller-signup.png) | ![Sellers](docs/sellers.png) |
+
+*Screenshots taken with the API running against the fictional sample data in `database/seed.sql`.*
+
 ## Features
 
 - **Discover page:** pick city → district → neighbourhood (each list is loaded from the API based on the previous one) and see the products of sellers in that area, with the seller's contact number
