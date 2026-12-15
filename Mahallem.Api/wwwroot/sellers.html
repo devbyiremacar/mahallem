@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="productssellers.css">
+    <script defer src="sellers.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+          integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>
+        SELLER
+    </title>
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-left">
+            <button id="saveBtn2" type="button"> <i class="fa-solid fa-check"></i>Kaydet</button>
+            <button id="updateBtn2" type="button"> <i class="fa-solid fa-plus"></i>Güncelle</button>
+            <button id="deleteBtn2" type="button">  <i class="fa-solid fa-trash"></i>Sil</button>
+            <button id="cancelBtn2" type="button"><i class="fa-solid fa-xmark"></i>iptal</button>
+            <button id="raporBtn2"> <i class="fa-solid fa-file"></i>rapor</button>
+        </div>
+        <div class="topbar-center">
+            <a href="sellers.html">Satıcılar</a>
+            <a href="products.html">Ürünler</a>
+            <a href="index.html">mahallem</a>
+        </div>
+        <div class="topbar-right">
+            <a href="#"><i class="fa-solid fa-house"></i></a>
+        </div>
+    </div>
+    <h2>Satıcı Kayıt Formu</h2>
+    <div class="container" ;>
+
+        <form id="sellerForm">
+            <table>
+                <tr>
+                    <td><input type="hidden" id="SellerID" name="SellerID" required></td>
+
+                    <td><label for="name">Ad:</label></td>
+                    <td><input type="text" id="Name" name="name" required></td>
+
+                    <td><label for="surname">Soyad:</label></td>
+                    <td><input type="text" id="Surname" name="surname" required></td>
+
+                    <td><label for="phone">Telefon:</label></td>
+                    <td><input type="number" id="Phone" name="phone" required></td>
+
+
+                </tr>
+
+                <tr>
+                    <td colspan="2"><label for="Address"></label></td>
+                    <td colspan="5">
+                        <input type="text" id="Address" placeholder="Adres" style="width:100%;" />
+                        <div class="address-wrapper" style="display:flex; gap:10px; margin-top:5px;">
+                            <select id="citySelect" onchange=" populateDistrict() ">
+                                <option value="">İl</option>
+                            </select>
+
+                            <select id="districtSelect" onchange="populateNeighborhood()">
+                                <option value="">İlçe</option>
+                            </select>
+                            <select id="neighborhood">
+                                <option value="">Mahalle</option>
+                            </select>
+
+
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+
+
+        <table border="1" id="sellersTable" style="width:100%;">
+            <thead>
+                <tr>
+                    <th colspan="7" style="color: black;">Satıcı Listesi</th>
+                </tr>
+                <tr>
+                    <th>Ad</th>
+                    <th>Soyad</th>
+                    <th>Telefon</th>
+                    <th>İl</th>
+                    <th>İlçe</th>
+                    <th>Mahalle</th>
+                    <th>Adres</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ayşe</td>
+                    <td>Demir</td>
+                    <td>05550000001</td>
+                    <td>Örnekşehir</td>
+                    <td>Merkez</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+
+
+
+
+
+</body>
+
+</html>

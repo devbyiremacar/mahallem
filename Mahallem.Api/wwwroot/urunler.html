@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahallem</title>
+    <link rel="stylesheet" href="urunler.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="urunler.js"></script>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <div class="logo">
+                <span>MAHALLE</span>
+                <div class="logo-m">M</div>
+            </div>
+            <div class="topbar-right">
+                <div class="menu-icons">
+                    <i class="fas fa-heart"></i>
+                    <i class="fas fa-home" onclick="location.href='index.html'" style="cursor:pointer;"></i>
+                  
+                </div>
+            </div>
+
+        </div>
+        <h1 class="main-title">mahallem’i <span>KEŞFET</span></h1>
+        <div class="filters">
+            <select id="city"onchange=" populateDistrict() " >
+                <option value="">İl Seçiniz</option>
+            </select>
+
+            <select id="district"  onchange="populateNeighborhood()">
+                <option value="">İlçe Seçiniz</option>
+            </select>
+
+            <select id="neighborhood">
+                <option value="">Mahalle Seçiniz</option>
+            </select>
+
+            <i class="fa fa-search" id="searchBtn"> </i>
+        </div>
+    </header>
+
+    <main>
+        <br />
+        <br />
+        <div id="products" class="products"></div>
+    </main>
+</body>
+</html>

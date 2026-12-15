@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="productssellers.css">
+    <script src="products.js" defer></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+          integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>PRODUCTS</title>
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-left">
+            <button id="saveBtn" type="button"> <i class="fa-solid fa-check"></i>Kaydet</button>
+            <button id="updateBtn" type="button" onclick="urunguncelle()"> <i class="fa-solid fa-plus"></i>Güncelle</button>
+            <button id="deleteBtn" type="button"> <i class="fa-solid fa-trash"></i>Sil</button>
+            <button id="cancelBtn" type="button"><i class="fa-solid fa-xmark"></i>iptal</button>
+            <button id="raporBtn"> <i class="fa-solid fa-file"></i>rapor</button>
+        </div>
+
+        <div class="topbar-center">
+            <a href="sellers.html">Satıcılar</a>
+            <a href="products.html">Ürünler</a>
+            <a href="productdetails.html">Ürün Detayları</a>
+            <a href="index.html">mahallem</a>
+        </div>
+
+        <div class="topbar-right">
+            <a href="#"><i class="fa-solid fa-house"></i></a>
+        </div>
+    </div>
+
+    <h2>Ürün Kayıt Formu</h2>
+    <div class="container">
+        <form id="productForm">
+            <table>
+                <tr>
+                 
+
+                    <td><label for="SellerID">Satıcı Kodu:</label></td>
+                    <td><input type="text" id="SellerID" name="SellerID" required></td>
+
+                    <td><label for="ProductName">Ürün Adı:</label></td>
+                    <td><input type="text" id="ProductName" name="ProductName" required></td>
+
+                    <td><label for="Category">Kategori:</label></td>
+                    <td><input type="text" id="Category" name="Category" required></td>
+                <tr>
+                    <td><label for="Price">Fiyat:</label></td>
+                    <td>
+                        <input type="number" id="Price" name="Price" step="0.01" required>
+                    </td>
+                    <td><label for="Unit">Birim:</label></td>
+                    <td>
+                        <select id="Unit" name="Unit">
+                            <option value="adet">ad</option>
+                            <option value="L">L</option>
+                            <option value="ml">ml</option>
+                            <option value="kg">kg</option>
+                            <option value="m">m</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                <tr>
+
+                    <td><label for="ImageUrl">Görsel URL:</label></td>
+                    <td><input type="text" id="imageUrl" name="ImageUrl"></td>
+                </tr>
+            </table>
+            <br>
+        </form>
+
+        <table border="1" id='productsTable' style="width: 1175px;">
+            <thead>
+                <tr>
+                    <th colspan="5" style="color: black;">ürün listesi</th>
+                </tr>
+                <tr>
+                    <th>Satıcı Kodu</th>
+                    <th>Ürün Adı</th>
+                    <th>Kategori</th>
+                    <th>Fiyat</th>
+                    <th>Görsel</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

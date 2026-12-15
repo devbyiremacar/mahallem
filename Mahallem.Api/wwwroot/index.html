@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mahallem</title>
+    <link rel="stylesheet" href="mahallem.css" />
+    <script src="mahallem.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">M</div>
+            <!--
+        <nav>
+            <a href="#">Ana Sayfa</a>
+            <a href="#">İletişim</a>
+        </nav>
+
+                <div class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    -->
+        </header>
+
+        <section class="welcome">
+            <h1>Mahallem’e Hoşgeldin!</h1>
+            <p>Mahallendeki satıcıları keşfet, ürünleri incele. Dilersen iletişime geç, takas yap!</p>
+            <button onclick="location.href='urunler.html'">Ürünleri Gör</button>
+            <br />
+            <br />
+            <button id="saticiOlBtn">Satıcı ol</button>
+            <!--<br />
+            <br />
+            <button onclick="">Giriş Yap</button>-->
+            <br />
+            <br />
+            <button id="urunekleBtn">Ürün Ekle</button>
+        </section>
+        <div id="popupForm" class="popup">
+            <div class="popup-content">
+                <span id="closePopupBtn" class="close">&times;</span>
+                <h2>Satıcı Kayıt Formu</h2>
+                <form id="sellerForm" onsubmit="saticikaydet(event)">
+                    <label for="name">İsim:</label>
+                    <input type="text" id="Name" name="name" required><br><br>
+
+                    <label for="surname">Soyisim:</label>
+                    <input type="text" id="Surname" name="surname" required><br><br>
+
+                    <label for="phone">Telefon:</label>
+                    <input type="text" id="Phone" name="phone" required><br><br>
+
+                    <label for="city">İl:</label>
+                    <select id="citySelect" name="city" onchange="populateDistrict()"></select><br><br>
+
+                    <label for="district">İlçe:</label>
+                    <select id="districtSelect" name="district" onchange="populateNeighborhood()"></select><br><br>
+
+                    <label for="neighborhood">Mahalle:</label>
+                    <select id="neighborhood" name="neighborhood"></select><br><br>
+
+                    <label for="address">Adres:</label>
+                    <input id="Address" name="Address"><br><br>
+
+                    <button type="submit">Kaydet</button>
+                </form>
+            </div>
+        </div>
+
+
+            <div id="popupForm2" class="popup">
+                <div class="popup-content">
+                    <span id="closePopupBtn2" class="close">&times;</span>
+                    <h2>Ürün Kayıt Formu</h2>
+                    <form id="productForm" onsubmit="UrunKaydet(event)">
+                        <label for="SellerID">Satıcı Kodu:</label>
+                        <input type="text" id="SellerID" name="SellerID" required><br><br>
+
+                        <label for="ProductName">Ürün Adı:</label>
+                        <input type="text" id="ProductName" name="ProductName" required><br><br>
+
+                        <label for="Category">Kategori:</label>
+                        <input type="text" id="Category" name="Category" required><br><br>
+
+                        <label for="Price">Fiyat:</label>
+
+                        <input type="number" id="Price" name="Price" step="0.01" required> <br><br>
+
+
+                        <label for="ImageUrl">Görsel URL:</label>
+                        <input type="text" id="ImageUrl" name="ImageUrl">
+
+                        <button type="submit">Kaydet</button>
+                    </form>
+                </div>
+
+
+
+            </div>
+
+            <br />
+            <br />
+
+
+
+
+                <footer>
+                    <div class="socials">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                    <div class="credits">iletişim: info@mahallem.example </div>
+                </footer>
+            
+        
+    </div>
+</body>
+
+</html>
+
+
+
